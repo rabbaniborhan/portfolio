@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    /* === Core Settings === */
+    "target": "ES2020",
+    "module": "Node16", // ✅ changed from "commonjs"
+    "rootDir": "src",
+    "outDir": "dist",
+    "moduleResolution": "Node16", // ✅ matches module type
+
+    /* === Type Safety === */
+    "strict": true,
+    "noImplicitAny": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+
+    /* === Interop === */
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true,
+
+    /* === Dev Experience === */
+    "sourceMap": true,
+    "incremental": true
+  },
+  "include": ["src"],
+  "exclude": ["node_modules", "dist"]
+}

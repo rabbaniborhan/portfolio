@@ -39,6 +39,4 @@ Thumbs.db
 .pnp.*
 .yarnrc.yml
 
-# MongoDB dump files (if any)
-*.bson
-*.json
+
