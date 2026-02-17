@@ -3,9 +3,11 @@ import dotenv from "dotenv";
 import express, { Application, NextFunction, Request, Response } from "express";
 import { connectDB } from "./config/db";
 import aboutRoutes from "./routes/AboutRoute";
+import certificateRoutes from "./routes/CertificateRoute";
 import contactRoutes from "./routes/ContactRoute";
 import projectRoutes from "./routes/ProjectsRoutes";
 import skillRoutes from "./routes/SkillsRoutes";
+import testimonialRoutes from "./routes/TestimonialRoute";
 dotenv.config();
 const app: Application = express();
 
@@ -22,6 +24,8 @@ app.use("/api/projects", projectRoutes);
 app.use("/api/skills", skillRoutes);
 app.use("/api/contact", contactRoutes);
 app.use("/api/about", aboutRoutes);
+app.use("/api/certificate", certificateRoutes);
+app.use("/api/testimonial", testimonialRoutes);
 
 // Health check
 app.get("/", (req: Request, res: Response) => {
