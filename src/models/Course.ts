@@ -38,6 +38,4 @@ const courseSchema = new Schema(
   { timestamps: true }
 );
 
-courseSchema.index({ slug: 1 });
-
 export default mongoose.model("Course", courseSchema);
