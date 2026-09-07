@@ -4,7 +4,7 @@ import About from "../models/Abouts";
 //  Get about info
 export const getAbout = async (req: Request, res: Response) => {
   try {
-    const about = await About.findOne();
+    const about = await About.findOne().lean();
     res.json({ success: true, data: about });
   } catch (error: any) {
     res.status(500).json({ success: false, message: error.message });

@@ -8,6 +8,10 @@ const projectSchema = new Schema<IProject>(
       required: [true, "Project title is required"],
       trim: true,
     },
+    slug: {
+      type: String,
+      trim: true,
+    },
     description: {
       type: String,
       required: [true, "Project description is required"],
@@ -43,9 +47,17 @@ const projectSchema = new Schema<IProject>(
       type: Boolean,
       default: false,
     },
+    contribution: {
+      type: String,
+      default: "",
+    },
+    challenges: {
+      type: String,
+      default: "",
+    },
     status: {
       type: String,
-      enum: ["completed", "ongoing", "archived"],
+      enum: ["completed", "running", "planning", "ongoing", "archived"],
       default: "completed",
     },
     startDate: Date,

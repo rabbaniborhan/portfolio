@@ -4,8 +4,12 @@ import Contact from "../models/Contact";
 //  Create contact message
 export const createContact = async (req: Request, res: Response) => {
   try {
+    const payload = { ...req.body };
+    delete payload._id;
+    delete payload.id;
+
     const contact = new Contact({
-      ...req.body,
+      ...payload,
       ipAddress: req.ip,
     });
     await contact.save();

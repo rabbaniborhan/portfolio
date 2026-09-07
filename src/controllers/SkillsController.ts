@@ -1,12 +1,13 @@
 import { Request, Response } from "express";
 import Skill from "../models/Skills";
+import { uploadIfBase64 } from "../utils/uploadHelper";
 
 //  Get all skills
 export const getSkills = async (req: Request, res: Response) => {
   try {
     const { category } = req.query;
     const filter: any = category ? { category } : {};
-    const skills = await Skill.find(filter).sort({ category: 1, order: 1 });
+    const skills = await Skill.find(filter).sort({ category: 1, order: 1 }).lean();
     res.json({ success: true, data: skills });
   } catch (error: any) {
     res.status(500).json({ success: false, message: error.message });
@@ -16,7 +17,7 @@ export const getSkills = async (req: Request, res: Response) => {
 //  Get single skill
 export const getSkillById = async (req: Request, res: Response) => {
   try {
-    const skill = await Skill.findById(req.params.id);
+    const skill = await Skill.findById(req.params.id).lean();
     if (!skill) {
       return res
         .status(404)
@@ -31,7 +32,15 @@ export const getSkillById = async (req: Request, res: Response) => {
 //  Create skill
 export const createSkill = async (req: Request, res: Response) => {
   try {
-    const skill = new Skill(req.body);
+    const payload = { ...req.body };
+    delete payload._id;
+    delete payload.id;
+
+    if (payload.icon) {
+      payload.icon = await uploadIfBase64(payload.icon, "skills");
+    }
+
+    const skill = new Skill(payload);
     await skill.save();
     res.status(201).json({ success: true, data: skill });
   } catch (error: any) {
@@ -42,7 +51,12 @@ export const createSkill = async (req: Request, res: Response) => {
 //  Update skill
 export const updateSkill = async (req: Request, res: Response) => {
   try {
-    const skill = await Skill.findByIdAndUpdate(req.params.id, req.body, {
+    const payload = { ...req.body };
+    if (payload.icon) {
+      payload.icon = await uploadIfBase64(payload.icon, "skills");
+    }
+
+    const skill = await Skill.findByIdAndUpdate(req.params.id, payload, {
       new: true,
       runValidators: true,
     });

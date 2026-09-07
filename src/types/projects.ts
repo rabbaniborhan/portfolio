@@ -6,10 +6,11 @@ export interface IProjectImage {
 }
 
 export type ProjectCategory = "web" | "mobile" | "design" | "other";
-export type ProjectStatus = "completed" | "ongoing" | "archived";
+export type ProjectStatus = "completed" | "running" | "planning" | "ongoing" | "archived";
 
 export interface IProject extends Document {
   title: string;
+  slug?: string;
   description: string;
   shortDescription?: string;
   technologies: string[];
@@ -19,6 +20,8 @@ export interface IProject extends Document {
   githubUrl?: string;
   category: ProjectCategory;
   featured: boolean;
+  contribution?: string;
+  challenges?: string;
   status: ProjectStatus;
   startDate?: Date;
   endDate?: Date;

@@ -3,6 +3,10 @@ import { IAbout } from "../types/about";
 
 const aboutSchema = new Schema<IAbout>(
   {
+    name: {
+      type: String,
+      default: "Borhan Rabbani",
+    },
     bio: {
       type: String,
       required: true,

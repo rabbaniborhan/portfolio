@@ -27,6 +27,7 @@ export interface IEducation {
 
 /* About document */
 export interface IAbout extends Document {
+  name: string;
   bio: string;
   title: string;
   profileImage?: string;

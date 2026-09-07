@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import Testimonial from "../models/Testimonials";
+import { uploadIfBase64 } from "../utils/uploadHelper";
 
 // Get all testimonials
 export const getTestimonials = async (req: Request, res: Response) => {
@@ -31,7 +32,18 @@ export const getTestimonialById = async (req: Request, res: Response) => {
 // Create testimonial
 export const createTestimonial = async (req: Request, res: Response) => {
   try {
-    const testimonial = new Testimonial(req.body);
+    const payload = { ...req.body };
+    delete payload._id;
+    delete payload.id;
+
+    if (payload.avatar) {
+      payload.avatar = await uploadIfBase64(payload.avatar, "testimonials");
+    }
+    if (payload.image) {
+      payload.avatar = await uploadIfBase64(payload.image, "testimonials");
+    }
+
+    const testimonial = new Testimonial(payload);
     await testimonial.save();
     res.status(201).json({ success: true, data: testimonial });
   } catch (error: any) {
@@ -42,9 +54,17 @@ export const createTestimonial = async (req: Request, res: Response) => {
 // Update testimonial
 export const updateTestimonial = async (req: Request, res: Response) => {
   try {
+    const payload = { ...req.body };
+    if (payload.avatar) {
+      payload.avatar = await uploadIfBase64(payload.avatar, "testimonials");
+    }
+    if (payload.image) {
+      payload.avatar = await uploadIfBase64(payload.image, "testimonials");
+    }
+
     const testimonial = await Testimonial.findByIdAndUpdate(
       req.params.id,
-      req.body,
+      payload,
       { new: true, runValidators: true }
     );
     if (!testimonial) {
