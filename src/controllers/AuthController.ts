@@ -80,7 +80,7 @@ export const login = async (req: AuthenticatedRequest, res: Response): Promise<v
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       maxAge: 3600000 * 24, // 24 hours
-      sameSite: "strict",
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
     });
 
     res.json({
